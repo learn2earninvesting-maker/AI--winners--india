@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal/Noise Q4FY26 — R2R Tutorials</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c12;
+    --bg2: #0e1420;
+    --bg3: #141c2a;
+    --border: #1e2a3a;
+    --border2: #253040;
+    --text: #e8edf5;
+    --muted: #7a8a9e;
+    --accent: #f0a500;
+    --accent2: #3b8beb;
+    --accent3: #22c55e;
+    --accent4: #ef4444;
+    --accent5: #a78bfa;
+    --build: #f0a500;
+    --deploy: #3b8beb;
+    --defend: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .canvas {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 44px;
+    position: relative;
+  }
+  .header-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .header h1 span { color: var(--accent); }
+  .header-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+  .header-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin-top: 28px;
+    opacity: 0.4;
+  }
+
+  /* MACRO THESIS BOX */
+  .thesis-box {
+    background: linear-gradient(135deg, #0e1a0e 0%, #0a1520 100%);
+    border: 1px solid #22c55e33;
+    border-left: 3px solid var(--accent3);
+    padding: 20px 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .thesis-box .thesis-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .thesis-box p {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .thesis-box p strong { color: var(--accent); }
+
+  /* PERFORMANCE TABLE */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-title {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .section-title span { color: var(--accent); }
+
+  /* PERF GRID */
+  .perf-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .perf-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .perf-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .perf-card.south-korea::before { background: var(--accent3); }
+  .perf-card.taiwan::before { background: var(--accent2); }
+  .perf-card.us::before { background: var(--accent5); }
+  .perf-card.india::before { background: var(--accent4); }
+  .perf-card .country {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .perf-card .pct {
+    font-size: 30px;
+    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .perf-card.south-korea .pct { color: var(--accent3); }
+  .perf-card.taiwan .pct { color: var(--accent2); }
+  .perf-card.us .pct { color: var(--accent5); }
+  .perf-card.india .pct { color: var(--accent4); }
+  .perf-card .reason {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* 3-BUCKET OVERVIEW */
+  .bucket-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .bucket {
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    overflow: hidden;
+  }
+  .bucket-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bucket.build .bucket-header { background: #f0a50015; border-bottom: 1px solid #f0a50030; }
+  .bucket.deploy .bucket-header { background: #3b8beb15; border-bottom: 1px solid #3b8beb30; }
+  .bucket.defend .bucket-header { background: #ef444415; border-bottom: 1px solid #ef444430; }
+  .bucket-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .bucket.build .bucket-icon { background: #f0a50025; }
+  .bucket.deploy .bucket-icon { background: #3b8beb25; }
+  .bucket.defend .bucket-icon { background: #ef444425; }
+  .bucket-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .bucket.build .bucket-label { color: var(--build); }
+  .bucket.deploy .bucket-label { color: var(--deploy); }
+  .bucket.defend .bucket-label { color: var(--defend); }
+  .bucket-perf {
+    font-size: 22px;
+    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text);
+  }
+  .bucket-body { padding: 14px 16px; }
+  .bucket-stat {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bucket-stat strong { color: var(--text); font-weight: 600; }
+  .bucket-sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-bottom: 2px; }
+
+  /* SECTION BLOCKS */
+  .section-block {
+    margin-bottom: 40px;
+  }
+
+  /* BUILD SUBSECTIONS */
+  .sub-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .sub-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .sub-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .sub-grid-6 { grid-template-columns: repeat(3, 1fr); }
+
+  .theme-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 16px;
+    position: relative;
+  }
+  .theme-card .tc-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .tc-tag.build-tag { background: #f0a50015; color: var(--build); border: 1px solid #f0a50030; }
+  .tc-tag.deploy-tag { background: #3b8beb15; color: var(--deploy); border: 1px solid #3b8beb30; }
+  .tc-tag.defend-tag { background: #ef444415; color: var(--defend); border: 1px solid #ef444430; }
+
+  .theme-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .theme-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .theme-card .stat-pill {
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #f0a50012;
+    border: 1px solid #f0a50025;
+    display: inline-block;
+    padding: 2px 8px;
+  }
+  .theme-card .stat-pill.blue { color: var(--accent2); background: #3b8beb12; border-color: #3b8beb25; }
+  .theme-card .stat-pill.green { color: var(--accent3); background: #22c55e12; border-color: #22c55e25; }
+  .theme-card .stat-pill.red { color: var(--accent4); background: #ef444412; border-color: #ef444425; }
+
+  /* QUOTE ROW */
+  .quote-strip {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .quote-strip p {
+    font-size: 12.5px;
+    color: var(--text);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .quote-strip .attr {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: normal;
+  }
+  .quote-strip .attr strong { color: var(--accent); font-style: normal; }
+
+  /* COMPANY TABLE */
+  .co-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+  }
+  .co-table th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    background: var(--bg3);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .co-table td {
+    padding: 9px 12px;
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .co-table tr:last-child td { border-bottom: none; }
+  .co-table tr:hover td { background: var(--bg3); }
+  .co-table .co-name { color: var(--text); font-weight: 600; }
+  .co-table .co-role { color: var(--muted); font-size: 11.5px; }
+  .co-table .co-kpi { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; }
+  .co-table .co-kpi.blue { color: var(--accent2); }
+  .co-table .co-kpi.green { color: var(--accent3); }
+  .co-table .co-kpi.red { color: var(--accent4); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+
+  /* IT / DEFEND SPLIT */
+  .split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .split-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 18px;
+  }
+  .split-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* VERDICT BOX */
+  .verdict-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .verdict-card {
+    border: 1px solid var(--border);
+    padding: 18px 16px;
+    background: var(--bg2);
+    text-align: center;
+  }
+  .verdict-card .vhdr {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .verdict-card.win .vhdr { color: var(--accent3); }
+  .verdict-card.watch .vhdr { color: var(--accent); }
+  .verdict-card.risk .vhdr { color: var(--accent4); }
+  .verdict-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-left { font-size: 11px; color: var(--muted); }
+  .footer-left strong { color: var(--text); }
+  .footer-right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* BARS */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .bar-label {
+    font-size: 11px;
+    color: var(--muted);
+    width: 120px;
+    flex-shrink: 0;
+  }
+  .bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--bg3);
+    border-radius: 0;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 0;
+    transition: width 0.8s ease;
+  }
+  .bar-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    width: 44px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 700px) {
+    .perf-grid { grid-template-columns: repeat(2,1fr); }
+    .bucket-grid { grid-template-columns: 1fr; }
+    .sub-grid-2, .sub-grid-3, .sub-grid-6 { grid-template-columns: 1fr; }
+    .split-2 { grid-template-columns: 1fr; }
+    .verdict-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">R2R Tutorials · Signal/Noise Q4 FY26</div>
+    <h1>Is India an <span>AI Loser</span>?</h1>
+    <p class="header-sub">143-page investor letter decoded — June 2026 · Visual reference by Capt. Manuel Pinto</p>
+    <div class="header-line"></div>
+  </div>
+
+  <!-- MACRO THESIS -->
+  <div class="thesis-box">
+    <div class="thesis-label">Central Thesis</div>
+    <p>India's AI winners are <strong>not in the index</strong>. Frontline benchmarks (Nifty 50/500) are overweight IT services — the AI-threatened sector — and near-zero in the AI builders. The alpha sits in mid-caps you have to know the country to find. R2R Tutorials' framework: every listed name is either a <strong>Builder</strong> (sells into AI infrastructure), a <strong>Deployer</strong> (uses AI to cut cost or launch products), or a <strong>Defender</strong> (IT services fighting deflation).</p>
+  </div>
+
+  <!-- MARKET PERFORMANCE -->
+  <div class="section-block">
+    <div class="section-label">Context</div>
+    <div class="section-title">Market Returns — Last 1.5 Years <span>(Aug 2024 → Jun 2026, USD)</span></div>
+    <div class="perf-grid">
+      <div class="perf-card south-korea">
+        <div class="country">South Korea</div>
+        <div class="pct">+269%</div>
+        <div class="reason">52% Samsung + SK Hynix (memory) — AI's #1 scarce input</div>
+      </div>
+      <div class="perf-card taiwan">
+        <div class="country">Taiwan</div>
+        <div class="pct">+141%</div>
+        <div class="reason">44% TSMC — the foundry every AI chip runs through</div>
+      </div>
+      <div class="perf-card us">
+        <div class="country">United States</div>
+        <div class="pct">+35%</div>
+        <div class="reason">28% Nvidia, Broadcom + hyperscalers — direct AI plays</div>
+      </div>
+      <div class="perf-card india">
+        <div class="country">India</div>
+        <div class="pct">−15%</div>
+        <div class="reason">~8.5% IT services (Nifty 500) — direct AI target. Index is wrong-sided.</div>
+      </div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);padding:14px 18px;font-size:12.5px;color:var(--muted);">
+      <strong style="color:var(--accent)">Scale check:</strong> India's entire listed equity market (~$5T market cap) is now neck-and-neck with <strong style="color:var(--text)">Nvidia alone</strong>. The global memory complex (Samsung, SK Hynix, Micron etc.) has pulled ahead of both. Five US hyperscalers' annual capex in 2026E = ~$760B = <strong style="color:var(--text)">18% of India's GDP</strong>. By 2027E that hits 23%.
+    </div>
+  </div>
+
+  <!-- 3 BUCKET OVERVIEW -->
+  <div class="section-block">
+    <div class="section-label">Framework</div>
+    <div class="section-title">The Three Buckets — How India Plays AI</div>
+    <div class="bucket-grid">
+      <div class="bucket build">
+        <div class="bucket-header">
+          <div class="bucket-icon">⚡</div>
+          <div>
+            <div class="bucket-label">Build</div>
+            <div class="bucket-perf">Median +64%</div>
+          </div>
+        </div>
+        <div class="bucket-body">
+          <div class="bucket-stat"><strong>34 of 47</strong> companies up since Aug 2024 | Nifty 500 weight: <strong>2.2%</strong> (near zero in Nifty 50)</div>
+          <div class="bucket-sub">India sells into the global AI build-out: power equipment, cables, fibre, cooling, silicon packaging, data centre shells. AI winners sitting outside the index — you need country knowledge to find them.</div>
+        </div>
+      </div>
+      <div class="bucket deploy">
+        <div class="bucket-header">
+          <div class="bucket-icon">🚀</div>
+          <div>
+            <div class="bucket-label">Deploy</div>
+            <div class="bucket-perf">Median +29%</div>
+          </div>
+        </div>
+        <div class="bucket-body">
+          <div class="bucket-stat"><strong>21 of 31</strong> companies up | Nifty 500 weight: <strong>3.6%</strong></div>
+          <div class="bucket-sub">Indian businesses using AI to cut cost or launch new products: fintechs, platforms, CDMOs, GCC landlords, defence cos. Real P&amp;L impact appearing in FY26 results — not hype.</div>
+        </div>
+      </div>
+      <div class="bucket defend">
+        <div class="bucket-header">
+          <div class="bucket-icon">🛡</div>
+          <div>
+            <div class="bucket-label">Defend</div>
+            <div class="bucket-perf">Median −32%</div>
+          </div>
+        </div>
+        <div class="bucket-body">
+          <div class="bucket-stat"><strong>Only 2 of 27</strong> companies up | Nifty 500 weight: <strong>9.8%</strong> (Nifty 50: <strong>14.2%</strong>)</div>
+          <div class="bucket-sub">IT services (TCS, Infosys, Wipro, HCLTech etc.) fighting AI-driven price deflation. Biggest index weight, worst bucket. This mismatch is the central thesis of the entire letter.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== BUILD ===== -->
+  <div class="section-block">
+    <div class="section-label">Bucket A — Build</div>
+    <div class="section-title">⚡ BUILD: India Sells Into the AI Build-Out</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">Five hyperscalers' capex is approaching $1 trillion/year by 2027E. The spend is not all chips — it includes power, cable, cooling and fibre, and India is winning orders in all four categories. Data centre backlog: <strong style="color:var(--accent)">228 GW = 12 years of backlog at 2025 build rates.</strong></p>
+
+    <!-- A: Power -->
+    <div style="margin-bottom:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">A · POWER &amp; THE GRID</div>
+      <table class="co-table">
+        <thead><tr>
+          <th>Company</th><th>What They Sell</th><th>Key Data Point</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">CG Power</span></td><td class="co-role">Power transformers → US data centres</td><td class="co-kpi">₹900cr (~$99m) first export order — "game has just started"</td></tr>
+          <tr><td><span class="co-name">TD Power</span></td><td class="co-role">Generators paired with gas turbines on-site</td><td class="co-kpi">Capacity committed to 2030; US DC market = 100 GW over 5-7 yrs</td></tr>
+          <tr><td><span class="co-name">GE Vernova T&amp;D India</span></td><td class="co-role">Transformers &amp; switchgear for grid connection</td><td class="co-kpi">Data centres pay better price for same product; sold out '26 &amp; '27</td></tr>
+          <tr><td><span class="co-name">Siemens Energy India</span></td><td class="co-role">Transformers; now winning US DC orders directly</td><td class="co-kpi">Exports +5pp as share of revenue in FY26</td></tr>
+          <tr><td><span class="co-name">Hitachi Energy India</span></td><td class="co-role">HV transformers; 15% of every India DC's capex</td><td class="co-kpi">Order book ₹29,555cr (+53.6% YoY); 6-8× addressable mkt expansion</td></tr>
+          <tr><td><span class="co-name">Quality Power</span></td><td class="co-role">Grid stability reactors &amp; BESS converters</td><td class="co-kpi">US "big three" hyperscaler order; converter margins 17-18% vs battery &lt;1%</td></tr>
+          <tr><td><span class="co-name">Dee Development</span></td><td class="co-role">HRSG pipe spools for gas turbines</td><td class="co-kpi">Nooter Eriksen locked 60% capacity at $15m/yr through 2029</td></tr>
+          <tr><td><span class="co-name">Welspun Corp</span></td><td class="co-role">Large-dia line pipe for on-site gas plants</td><td class="co-kpi">Book ₹25,000cr+ (~$2.6bn); booked out to FY28</td></tr>
+          <tr><td><span class="co-name">ABB India</span></td><td class="co-role">LV/MV switchgear, UPS, drives</td><td class="co-kpi">Data centres = 12-13% of order book; electrification orders +36% YoY</td></tr>
+          <tr><td><span class="co-name">Cummins India</span></td><td class="co-role">Standby gensets for DC backup</td><td class="co-kpi">Data centres = 35% of domestic power-gen revenue in Q4 FY26</td></tr>
+          <tr><td><span class="co-name">CleanMax</span></td><td class="co-role">Long-term renewable power contracts to DCs</td><td class="co-kpi">2,400 MW = 42% of contracted capacity (up from 14% 2 yrs ago)</td></tr>
+          <tr><td><span class="co-name">Amara Raja</span></td><td class="co-role">Batteries &amp; UPS for DC backup power</td><td class="co-kpi">Doubling storage plant to 10 GWh by end-2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- B: Wire & Cable -->
+    <div style="margin-bottom:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">B · WIRE &amp; CABLE</div>
+      <table class="co-table">
+        <thead><tr>
+          <th>Company</th><th>What They Sell</th><th>Key Data Point</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">Apar Industries</span></td><td class="co-role">Medium/HV cable for DC power + transformer oil</td><td class="co-kpi">$15m booked across 3 US DCs; sole supplier of HVDC oil to Hitachi, GE, Siemens</td></tr>
+          <tr><td><span class="co-name">KEI Industries</span></td><td class="co-role">Extra-high-voltage cable</td><td class="co-kpi">EHV sales +82% YoY; operating at full capacity</td></tr>
+          <tr><td><span class="co-name">RR Kabel</span></td><td class="co-role">Cable for DC's 4-5 redundant power paths</td><td class="co-kpi">Expanding capacity from 66kV → 220kV (₹1,200cr capex)</td></tr>
+          <tr><td><span class="co-name">Polycab</span></td><td class="co-role">Grid cable as India adds capacity</td><td class="co-kpi">Rule: ₹15-20 of cable for every ₹100 of grid spend; India added 55 GW in year</td></tr>
+          <tr><td><span class="co-name">Universal Cables</span></td><td class="co-role">EHV &amp; specialty grid cable</td><td class="co-kpi">Order book ₹3,025cr (~1yr of TTM sales); live 400kV export order</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- C: Connectivity -->
+    <div style="margin-bottom:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">C · CONNECTIVITY &amp; FIBRE — AI DCs need 10× the fibre of a traditional DC</div>
+      <table class="co-table">
+        <thead><tr><th>Company</th><th>What They Sell</th><th>Key Data Point</th></tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">HFCL</span></td><td class="co-role">High-fibre-count optical cable</td><td class="co-kpi">₹10,159cr ($1.1bn) single contract; order book ₹21,200cr (4.3× FY26 sales)</td></tr>
+          <tr><td><span class="co-name">Sterlite Technologies</span></td><td class="co-role">Optical fibre (the glass thread)</td><td class="co-kpi">Order inflows doubled to ₹7,687cr; North America from 25% → 39% revenue</td></tr>
+          <tr><td><span class="co-name">Tejas Networks</span></td><td class="co-role">DWDM gear at each end of the fibre</td><td class="co-kpi">Hyperscaler India DC network order; order book +49% to ₹1,514cr</td></tr>
+          <tr><td><span class="co-name">Finolex / Vindhya</span></td><td class="co-role">Specialty optical cable</td><td class="co-kpi">Finolex margins guided to 8-9%; Vindhya 6× capacity expansion by Mar 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- D: Cooling -->
+    <div style="margin-bottom:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">D · COOLING &amp; THERMAL — AI chips too hot for air; liquid cooling jumped 14% → 33% of AI DCs in one year</div>
+      <table class="co-table">
+        <thead><tr><th>Company</th><th>What They Sell</th><th>Key Data Point</th></tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">Aeroflex</span></td><td class="co-role">Exclusive Indian factory for US cooling giant's skid assemblies</td><td class="co-kpi">₹2m revenue in 4 months (from zero); scaling to 15,000 units/yr</td></tr>
+          <tr><td><span class="co-name">Navin Fluorine</span></td><td class="co-role">Chemours's only plant for AI-server cooling fluid</td><td class="co-kpi">Sole supplier; plant commissioned Q1 FY27; bigger plant flagged in 18 months</td></tr>
+          <tr><td><span class="co-name">Venus Pipes</span></td><td class="co-role">Stainless cooling pipe (clean-room grade)</td><td class="co-kpi">₹185cr LoI; ₹70cr capex for plant from Q3 FY27</td></tr>
+          <tr><td><span class="co-name">Blue Star</span></td><td class="co-role">Data centre MEP (mechanical/electrical build)</td><td class="co-kpi">Market leader (~33% of ₹3,500cr India DC MEP market); expects revenue to 3× in 3 yrs</td></tr>
+          <tr><td><span class="co-name">KRN Heat Exchanger</span></td><td class="co-role">Fin-and-tube coils inside DC chillers (Schneider)</td><td class="co-kpi">DC = 18.7% of Q4 revenue; Vertiv just cleared quality audit</td></tr>
+          <tr><td><span class="co-name">Shree Refrigerations</span></td><td class="co-role">Oil-free magnetic-bearing chillers</td><td class="co-kpi">DC cooling market: $3bn today → $9bn in 3 yrs; FY27 = reference install only</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- E: Silicon -->
+    <div style="margin-bottom:24px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">E · SILICON — India doesn't make the memory (SK Hynix / Micron / Samsung), but does packaging, boards, chemistry &amp; equipment parts</div>
+      <table class="co-table">
+        <thead><tr><th>Company</th><th>What They Sell</th><th>Key Data Point</th></tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">CG Power (CG Semi)</span></td><td class="co-role">India's first full-service OSAT (chip packaging &amp; test)</td><td class="co-kpi">₹7,584cr cost (~$798m); ~2/3 govt-funded; 14.5m chips/day at scale</td></tr>
+          <tr><td><span class="co-name">Sansera Engineering</span></td><td class="co-role">Precision parts for wafer-fab equipment</td><td class="co-kpi">Aerospace + semi segment +155% to ₹315cr; bottleneck = 7-9 month machine lead times</td></tr>
+          <tr><td><span class="co-name">Aether Industries</span></td><td class="co-role">High-purity chip chemistry molecules</td><td class="co-kpi">Phase 1: 400T at $40-50/kg (~$16-20m); guided to 3× by 2030</td></tr>
+          <tr><td><span class="co-name">Acutaas (ex-Ami Organics)</span></td><td class="co-role">Photoresist (circuit-printing coating) + Korea acquisition</td><td class="co-kpi">India's only semi-grade photoresist line; acquired Indichem (Korea)</td></tr>
+          <tr><td><span class="co-name">Dixon / Syrma SGS</span></td><td class="co-role">EMS: moving from phones → AI server assembly</td><td class="co-kpi">Dixon IT hardware to 3× past ₹4,000cr in FY27; Syrma: ₹800cr PCB capex</td></tr>
+          <tr><td><span class="co-name">Avalon Technologies</span></td><td class="co-role">Box-build of semiconductor equipment for global partner</td><td class="co-kpi">Project readiness done; volume from FY27</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- F: Data Centre Itself -->
+    <div style="margin-bottom:10px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:10px;letter-spacing:0.05em;">F · THE DATA CENTRE ITSELF — McKinsey: $6.7T in DC build-out needed globally by 2030</div>
+      <table class="co-table">
+        <thead><tr><th>Company</th><th>Role</th><th>Key Data Point</th></tr></thead>
+        <tbody>
+          <tr><td><span class="co-name">Netweb Technologies</span></td><td class="co-role">AI server designer &amp; integrator</td><td class="co-kpi">AI revenue +460% YoY = 43% of total revenue; FY27 order book ₹2,400cr &gt; FY26 revenue</td></tr>
+          <tr><td><span class="co-name">E2E Networks</span></td><td class="co-role">India's GPU cloud (rent-the-chip)</td><td class="co-kpi">Revenue +50% to ₹246cr; 61% Q4 EBITDA; ~80% utilised</td></tr>
+          <tr><td><span class="co-name">Anant Raj</span></td><td class="co-role">Data centre developer / landlord</td><td class="co-kpi">₹4,500cr spend for 50 MW; 28 MW live vs 357 MW FY32 target</td></tr>
+          <tr><td><span class="co-name">MTAR Technologies</span></td><td class="co-role">Bloom Energy fuel cell 'hot box' (instant DC power)</td><td class="co-kpi">Oracle signed for up to 2.8 GW of Bloom; Brookfield up to $5bn; Bloom = 55-60% of MTAR revenue</td></tr>
+          <tr><td><span class="co-name">Rashi Peripherals</span></td><td class="co-role">Distributor of chips &amp; GPUs</td><td class="co-kpi">EBITDA margin +72bps; revenue ₹15,827cr; bidding ₹20,000-25,000cr funnel</td></tr>
+          <tr><td><span class="co-name">Adani vs Reliance</span></td><td class="co-role">Hyperscale DC developers</td><td class="co-kpi">Adani: 358 MW real order (Hyderabad) breaking ground. Reliance: announcements, no PSAs yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== DEPLOY ===== -->
+  <div class="section-block">
+    <div class="section-label">Bucket B — Deploy</div>
+    <div class="section-title">🚀 DEPLOY: AI Inside Indian Businesses</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">These companies use AI to cut costs or launch new products. Real P&amp;L impact now visible in FY26 results — not pilot projects.</p>
+
+    <div class="sub-grid sub-grid-2" style="margin-bottom:20px;">
+      <!-- Offices & GCCs -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">Offices &amp; GCCs</div>
+        <h3>GCC boom driving India's office market even as IT shrinks</h3>
+        <p>Embassy &amp; Brookfield REITs say ~50% of leasing now from GCCs (capability centres), not IT. AI is pulling in mid-sized firms alongside Fortune 500. WeWork India's two biggest deals of the year: <strong>JPMorgan + Amazon</strong> — the same firms blamed for cutting headcount.</p>
+        <div class="stat-pill blue">GCC = 50% of FY26 leasing at Brookfield</div>
+      </div>
+
+      <!-- Consumer Internet -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">Consumer Internet</div>
+        <h3>Platforms past cost-cutting — now building their own models</h3>
+        <p><strong>ixigo</strong>: AI resolves 81.5% of voice calls; native app inside ChatGPT. <strong>Meesho</strong>: Vaani voice agent 1.5M users in month 1; support cost −23%; order frequency nearly doubled in 3 years. <strong>PhysicsWallah</strong>: own SLM (Aryabhata) runs at ₹2.7/min — 75% cheaper than call centres. <strong>Nykaa</strong>: AI skin-scan cracking cold-start problem.</p>
+        <div class="stat-pill blue">Meesho: 75%+ of orders via AI-driven feeds</div>
+      </div>
+
+      <!-- Financials -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">Financials</div>
+        <h3>Bajaj Finance, Paytm — cost-out at scale, showing in P&amp;L</h3>
+        <p><strong>Bajaj Finance</strong>: 30% of outbound voice base converted to AI at 1/3 the cost per call; processed 600K loan apps in 1 Diwali day (vs 100K human ceiling). <strong>Paytm</strong>: "Any new investment, only in AI" — wage bill −16%, swung to ₹552cr profit. <strong>CAMS</strong>: AI keys 1M paper forms/month; FY27 revenue growth guides on flat headcount.</p>
+        <div class="stat-pill blue">Bajaj: AI at ~1/3 cost of human agents</div>
+      </div>
+
+      <!-- Biotech & CDMO -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">Biotech &amp; CDMO</div>
+        <h3>AI designs more complex molecules — MORE work for Indian CDMOs</h3>
+        <p>The key insight: AI speeds discovery but can't make the molecule. AI-designed molecules are structurally harder to synthesise — Sai Life and Laurus Labs both confirm this. BMS extended its 28-year Syngene partnership to 2035 citing AI. Biotech funding up ~50% YoY in first 4 months of 2026 — more, smaller early-stage requests where Anthem is strongest.</p>
+        <div class="stat-pill blue">AI molecules = more complex = more CDMO value</div>
+      </div>
+
+      <!-- Defence -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">Defence &amp; Space</div>
+        <h3>Drone war: cheap weapon wins — India builds exactly that</h3>
+        <p><strong>Zen Technologies</strong>: anti-drone AI system used in <strong>Operation Sindoor</strong>; ₹40cr of follow-on orders in weeks; HyperStrike (~$10K interceptor vs ~$30K Shahed). Order book ₹1,336cr. <strong>ideaForge</strong>: GPS-denied, jam-proof UAV autonomy (invested 3-4 years early); crossed from demo → inducted in Q4; booked record ₹530cr (~$56m).</p>
+        <div class="stat-pill blue">13,000 interceptors bought in 8 days (US Army)</div>
+      </div>
+
+      <!-- Disintermediation fears -->
+      <div class="theme-card">
+        <div class="tc-tag deploy-tag">AI vs Platforms</div>
+        <h3>The disintermediation feared — hasn't arrived yet</h3>
+        <p><strong>CarTrade</strong>: traffic grew as AI search grew — no one buys a ₹12L car off a single ChatGPT answer. Its data is behind logins no LLM can crawl. <strong>Info Edge</strong>: Naukri &amp; 99acres — proprietary two-sided networks are AI-proof. Exception: <strong>Shiksha</strong> (runs on public content) — billings fell 13% YoY as AI answers replaced Google clicks. <strong>GNG Electronics</strong>: refurbished laptop demand surging as AI drives up memory prices.</p>
+        <div class="stat-pill blue">CarTrade traffic ↑ as AI search queries ↑</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== DEFEND ===== -->
+  <div class="section-block">
+    <div class="section-label">Bucket C — Defend</div>
+    <div class="section-title">🛡 DEFEND: IT Services Fighting Deflation</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:20px;">The highest index weight, worst bucket. AI is repricing every information company's margin for repeatable work. Accenture barely missed a quarter and fell 18% in a day — Infosys/Cognizant fell with it. The market is pricing AI deflation into IT before it touches the revenue line.</p>
+
+    <div class="split-2">
+      <div class="split-box">
+        <h4 style="color:var(--accent4);">The Deflation Case</h4>
+        <table class="co-table">
+          <thead><tr><th>Company</th><th>The AI Hit</th></tr></thead>
+          <tbody>
+            <tr><td class="co-name">TCS</td><td class="co-role">A $100m deal now closes at $80m; betting AI wins eventually fill the gap — timeline unclear</td></tr>
+            <tr><td class="co-name">Infosys</td><td class="co-role">Handing AI savings back to clients as policy; guides just 1.5-3.5% growth; volumes "flat or marginally positive"</td></tr>
+            <tr><td class="co-name">HCLTech</td><td class="co-role">Net deflation 2-3%; "mostly ahead of us in FY27+"; guides 1-4% for year</td></tr>
+            <tr><td class="co-name">LTIMindtree</td><td class="co-role">CEO: "AI intelligence is a $20/month commodity now. The premium is knowing how to apply it."</td></tr>
+            <tr><td class="co-name">KPIT / Tata Elxsi</td><td class="co-role">Auto ER&D: AI generates 10× more code → 10× more problems to find. No deflation yet but watching next 6-12 months</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="split-box">
+        <h4 style="color:var(--accent3);">The Counter Case</h4>
+        <table class="co-table">
+          <thead><tr><th>Company</th><th>The AI Opportunity</th></tr></thead>
+          <tbody>
+            <tr><td class="co-name">Mphasis</td><td class="co-role">Record $2.12bn TCV bookings (+68% YoY); 64% of new wins were AI-led; AI pipeline 12% → 69% in 2 yrs</td></tr>
+            <tr><td class="co-name">Wipro</td><td class="co-role">Leading tech co now pays Wipro to run &amp; police its own AI models — new "AI governance" revenue stream</td></tr>
+            <tr><td class="co-name">Coforge</td><td class="co-role">Record $1.75bn order book (+16.4%); thesis: AI code is cheap to build, expensive to own, secure &amp; maintain → recurring IT revenue</td></tr>
+            <tr><td class="co-name">LTTS</td><td class="co-role">Divested SWC (bought 3 yrs ago) to go all-in on AI engineering; 237 AI patents this year</td></tr>
+            <tr><td class="co-name">Newgen / Intellect</td><td class="co-role">Niche software: Intellect's AI clears accuracy bar banks need; Newgen kept savings rivals gave away</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BPM note -->
+    <div style="margin-top:16px;background:var(--bg2);border:1px solid #ef444425;border-left:3px solid var(--accent4);padding:14px 18px;">
+      <div style="font-size:11px;font-weight:700;color:var(--accent4);margin-bottom:6px;letter-spacing:0.06em;">BPM / BUSINESS PROCESS MANAGEMENT — THE STRUCTURAL RISK</div>
+      <p style="font-size:12.5px;color:var(--muted);">BPM sells work by the seat — the thing AI automates most clearly. The race is to stop selling the seat before the price falls. Sagility (+35%), Firstsource (−17%), Mphasis (−26%), Hexaware (−32%). No consensus answer yet — but the window is narrowing.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- KEY NUMBERS -->
+  <div class="section-block">
+    <div class="section-label">Numbers That Matter</div>
+    <div class="section-title">The <span>Scale</span> of the Build-Out</div>
+    <div class="sub-grid sub-grid-3">
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent);margin-bottom:4px;">$1T</div>
+        <div style="font-size:12px;color:var(--muted);">5 US hyperscalers' capex in 2027E (~23% of India's GDP)</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent);margin-bottom:4px;">228 GW</div>
+        <div style="font-size:12px;color:var(--muted);">Global data centre power backlog = 12 years at 2025 build rates. Gap still not closing.</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent);margin-bottom:4px;">$6.7T</div>
+        <div style="font-size:12px;color:var(--muted);">McKinsey's global DC build-out estimate by 2030</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent2);margin-bottom:4px;">200 kg</div>
+        <div style="font-size:12px;color:var(--muted);">Copper per 1 MW AI rack at 54V (now migrating to 800V which cuts this significantly)</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent2);margin-bottom:4px;">10×</div>
+        <div style="font-size:12px;color:var(--muted);">More fibre in an AI DC vs traditional DC (Corning, 2024); by 2026 fibre so scarce Lumentum is rationing customers</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);padding:18px 16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:900;color:var(--accent4);margin-bottom:4px;">−32%</div>
+        <div style="font-size:12px;color:var(--muted);">Median return of Defend (IT services) bucket since Aug 2024; only 2 of 27 names positive</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERDICTS -->
+  <div class="section-block">
+    <div class="section-label">Takeaways</div>
+    <div class="section-title">R2R Tutorials's <span>Read</span></div>
+    <div class="verdict-row">
+      <div class="verdict-card win">
+        <div class="vhdr">✓ Clear Winners</div>
+        <p>Power &amp; grid cos (CG Power, TD Power, Hitachi, GE Vernova), fibre makers (HFCL, Sterlite), liquid cooling (Aeroflex, Navin Fluorine), AI server integrators (Netweb), CDMOs (Sai Life, Anthem), defence autonomy (Zen, ideaForge). These have real orders, real backlog, real revenue inflecting now.</p>
+      </div>
+      <div class="verdict-card watch">
+        <div class="vhdr">◈ Watch &amp; Verify</div>
+        <p>IT services counter-thesis (Mphasis, Coforge, Wipro AI governance), DC developers (Anant Raj, Techno Electric — early-stage), semiconductor plays (Dixon, Syrma — box-build transition still early), BPM (race against commoditisation). Narrative needs execution proof.</p>
+      </div>
+      <div class="verdict-card risk">
+        <div class="vhdr">⚠ Structural Risk</div>
+        <p>Large-cap IT (TCS, Infosys, HCLTech, Wipro, LTIMindtree) — deflation acknowledged, volume growth flat, savings returned to clients. Highest index weight = highest risk. BPM pure-plays. Platforms running on public content (Shiksha). Not binary wipe-outs but multi-year re-rating lower.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong>Signal/Noise Q4FY26</strong> · R2R Tutorials · 143 pages condensed<br>
+      <span>Source: Signal/Noise Q4FY26 | R2R Tutorials | Not investment advice</span>
+    </div>
+    <div class="footer-right">INR/USD @ ₹95 · DATA AS OF 18 JUN 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
